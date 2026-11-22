@@ -1,0 +1,439 @@
+{
+  "meta": {
+    "quelle": "READMEs der acht gebauten Demos der Reihe „Landschaften, Einstellung und Vergleich“, die eingefrorene Messung dieser Demo (data/lvw_messung.json) und ein Bericht der Vormessung; von Hand zusammengestellt, geprüft von tests/test_karte.py",
+    "stand": "2026-11-21",
+    "voraussetzung": "Rundtour mit euklidischen Abständen (eine Zeile auch NK-Modell), erfundene Instanzen, eigene Umsetzungen, Budget-Einheit Auswertungen; jede Zeile gilt nur mit ihrer Zählweise, Abstiegsregel und Voraussetzung"
+  },
+  "titel": {
+    "landschaft-messen-demo": "Landschaft sehen und Rauigkeit messen",
+    "einzugsgebiete-demo": "Einzugsgebiete: wohin führt ein Abstieg?",
+    "plateaus-landschaft-demo": "Plateaus: wenn gleich gut nicht fertig heißt",
+    "trichter-demo": "Ein Tal oder mehrere Trichter?",
+    "nachbarschaft-landschaft-demo": "Die Nachbarschaft ändert die Landschaft",
+    "auswahl-lohnt-demo": "Wann lohnt Auswählen?",
+    "einstellen-lohnt-demo": "Einstellen lohnt: Gitter, Zufallssuche und Racing bei gleichem Budget",
+    "vergleich-kippt-demo": "Ehrlicher Vergleich: wann kippt die Rangfolge?",
+    "suche-verfahrenswahl-demo": "Verfahrenswahl: Zählweise und Einstellung entscheiden"
+  },
+  "zeilen": [
+    {
+      "nr": "1",
+      "frage": "Welche Nachbarschaft bei gleichem Budget?",
+      "antwort": "2-opt hat die kleinste mittlere Lücke in 27 (voll), 33 (Listen) und 28 (Warteschlange) von je 36 Zellen, 3-opt in 0 von 108. Nach der vorab festgelegten Regel „entscheidet“ die Nachbarschaft in 3 von 18 Gruppen (mit Or-opt in der Standardfassung in 4 von 18).",
+      "stufe": "gemessen",
+      "voraussetzung": "n = 30, 50, 100; Abstieg mit Neustarts und iterierte Lokalsuche; drei Familien; zwei Budgets; 6 Instanzen je Familie, 4 Läufe je Instanz",
+      "zaehlweise": "voll, Listen (k = 8) und Warteschlange nebeneinander",
+      "abstiegsregel": "steilster Abstieg über die je Zählweise bewerteten Züge; Gleichstand: der erste Zug",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "nachbarschaft-landschaft-demo",
+          "abschnitt": "„Zitierbare Zahlen mit Voraussetzung, Fundstelle und Test“ und Tabelle nach „Zählweise umschalten“",
+          "belege": [
+            "Rang 1: 2-opt in 27 (voll), 33 (Listen), 28 (Warteschlange) von je 36 Zellen; 3-opt in 0 von 108",
+            "n = 30, 50, 100; zwei Verfahren; drei Familien; zwei Budgets",
+            "in 3 von 18 Gruppen",
+            "und 4 von 18 (Or-opt Standard)",
+            "6 Instanzen je Familie, 4 Läufe je Instanz",
+            "Listen (k = 8)"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "2",
+      "frage": "Ändert die Zählweise das Ergebnis derselben Nachbarschaft?",
+      "antwort": "Ja. 3-opt endet im Mittel 75,72 % (voll), 3,78 % (Listen, k = 8) und 1,11 % (Warteschlange) über der besten bekannten Tour. Die Rangfolgen der vier Nachbarschaften haben zwischen den Zählweisen Kendall τ 0,67 bis 0,89 (voll / Listen), 0,56 bis 0,78 (voll / Warteschlange) und 0,61 bis 0,94 (Listen / Warteschlange). Das Umschalten zeigt die Quell-Demo; hier gibt es keinen Umschalter.",
+      "stufe": "gemessen",
+      "voraussetzung": "3-opt, n = 50, Abstieg mit Neustarts, 800.000 Auswertungen, 18 Instanzen, 72 Läufe; Referenz nicht bewiesen optimal. Kendall τ: sechs Gruppen aus Stadtzahl und Verfahren, je Mittel über sechs Zellen",
+      "zaehlweise": "voll, Listen (k = 8) und Warteschlange nebeneinander",
+      "abstiegsregel": "steilster Abstieg über die je Zählweise bewerteten Züge; Gleichstand: der erste Zug",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "nachbarschaft-landschaft-demo",
+          "abschnitt": "„Zitierbare Zahlen mit Voraussetzung, Fundstelle und Test“; Tabellen „Zählweise umschalten“ und „Rangfolgen zwischen den Zählweisen“",
+          "belege": [
+            "Lücke 75,72 % (voll), 3,78 % (Listen, k = 8), 1,11 % (Warteschlange)",
+            "3-opt, n = 50, Abstieg mit Neustarts, 800.000 Auswertungen, steilster Abstieg über die je Zählweise bewerteten Züge, 18 Instanzen, 72 Läufe",
+            "Kendall τ 0,67 bis 0,89 (voll / Listen), 0,56 bis 0,78 (voll / Warteschlange), 0,61 bis 0,94 (Listen / Warteschlange)",
+            "sechs Gruppen aus Stadtzahl und Verfahren, je Mittel über sechs Zellen"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "3",
+      "frage": "Wie weit liegen schwache und starke Verfahren auseinander?",
+      "antwort": "Unter voll beträgt der Gruppenfaktor zwischen (HC, SA) und (ILS, MA) 0,98 / 1,00 / 0,71 / 1,01 bei 30 · n / 100 · n / 1.000 · n / 5.000 · n Auswertungen über alle Familien (Faktor eins heißt: kein Abstand); je Familie liegt der Faktor zwischen 0,54 und 1,94; über die vier Budgets gibt es vier verschiedene Rangfolgen. Mit einem Bündel aus Listen (k = 8), Warteschlange und Gewinnregel lag er bei 1,37 und 5,45: Vormessung, in keiner Demo neu gemessen.",
+      "stufe": "gemessen",
+      "voraussetzung": "Hill Climbing (HC), Simulated Annealing (SA), Iterated Local Search (ILS) und ein memetischer Algorithmus (MA); 56 Instanzen mit 20 bis 80 Orten, vier Familien, 12 Läufe; Gruppenfaktor = kleinere der mittleren Lücken von HC und SA geteilt durch die größere von ILS und MA",
+      "zaehlweise": "voll",
+      "abstiegsregel": "erste Verbesserung, Zufallsreihenfolge der Züge",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "vergleich-kippt-demo",
+          "abschnitt": "„Befunde und Korrekturen gegenüber Plan und Vormessung“ und „Experiment 5: Budget und Familie am Quartett“",
+          "belege": [
+            "0,98 / 1,00 / 0,71 / 1,01 bei 30 · n / 100 · n / 1.000 · n / 5.000 · n",
+            "je Familie liegt der Faktor zwischen 0,54 und 1,94",
+            "auf 56 Instanzen mit 20 bis 80 Orten gibt es über vier Budgets vier verschiedene Rangfolgen der mittleren Lücke",
+            "(je 14, zusammen 56) und 12 Läufe",
+            "Gruppenfaktor = kleinere der mittleren Lücken von HC und SA geteilt durch die größere von ILS und MA.",
+            "Vormessung mit einem Bündel aus Listen (k = 8), Warteschlange und Gewinnregel: Gruppenfaktor 1,37 und 5,45",
+            "Zählweise voll, erste Verbesserung, Zufallsreihenfolge der Züge"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "4",
+      "frage": "Lohnt Auswählen je Instanz?",
+      "antwort": "Nicht gesichert. Ein Spielraum über 0,1 Prozentpunkten ist in 0 von 18 Zellen gesichert; die Zählung gesichert / offen / kein Spielraum / ohne Vergleich lautet 0 / 3 / 11 / 4. In der Gegenprobe mit anderen Instanzen lautet sie 0 / 0 / 8 / 1 über 9 Zellen.",
+      "stufe": "nicht gesichert",
+      "voraussetzung": "„ILS mit 2-opt“ gegen „ILS mit 2-opt + Or-opt“; 40 Instanzen mit 30 und 20 mit 50 Städten, 8 Läufe je Aufbau; Budgets 5, 20 und 80 Durchgänge; lokale Double-Bridge, Störbreite breit abgestimmt; Regret des besten festen Verfahrens als Band aus einer unteren und einer oberen Schranke",
+      "zaehlweise": "voll",
+      "abstiegsregel": "drei Regeln nebeneinander: steilster Abstieg, erste Verbesserung in fester und in zufälliger Reihenfolge",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "auswahl-lohnt-demo",
+          "abschnitt": "„Kernfrage“, Kurzfassung der Messungen; „Befunde und Korrekturen gegenüber Plan und Vormessung“",
+          "belege": [
+            "Schwelle 0,1 Prozentpunkte; 40 Instanzen mit 30 und 20 mit 50 Städten, 8 Läufe je Aufbau; Budgets 5, 20 und 80 Durchgänge",
+            "über die 18 Zellen (2 Stadtzahlen × 3 Budgets × 3 Abstiegsregeln)",
+            "0 / 3 / 11 / 4",
+            "gesichert in 0 von 18",
+            "(20 Instanzen mit 30 Städten, 9 Zellen, Double-Bridge, breit): 0 / 0 / 8 / 1",
+            "„ILS mit 2-opt“ gegen „ILS mit 2-opt + Or-opt“"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "5",
+      "frage": "Welche Abstiegsregel?",
+      "antwort": "Erste Verbesserung in zufälliger Reihenfolge hat in 6 von 6 Fällen die kleinste mittlere Lücke, bei beiden Verfahren. Welches der zwei Verfahren Favorit ist, hängt an der Regel: „ILS mit 2-opt“ bei steilstem Abstieg in 14 von 18 Fällen, bei fester Reihenfolge in 2 von 18, bei zufälliger in 9 von 18.",
+      "stufe": "gemessen",
+      "voraussetzung": "zwei Fassungen der Iterated Local Search; 40 Instanzen mit 30 und 20 mit 50 Städten; Budgets 5, 20 und 80 Durchgänge; die 6 Fälle sind 2 Stadtzahlen × 3 Budgets, die 18 Fälle 2 Stadtzahlen × 3 Budgets × 3 Abstimmungsbreiten",
+      "zaehlweise": "voll",
+      "abstiegsregel": "drei Regeln im Vergleich: steilster Abstieg, erste Verbesserung in fester und in zufälliger Reihenfolge",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "auswahl-lohnt-demo",
+          "abschnitt": "„Kernfrage“, Kurzfassung der Messungen; Tabellen „Abstiegsregeln“ und „Favorit je Abstiegsregel“",
+          "belege": [
+            "Regel Z hat in 6 von 6 Fällen (2 Stadtzahlen × 3 Budgets) die kleinste mittlere Lücke von „ILS mit 2-opt“ und in 6 von 6 die von „ILS mit 2-opt + Or-opt“",
+            "„ILS mit 2-opt“ ist Favorit bei steilstem Abstieg (S) in 14 von 18 Fällen (2 Stadtzahlen × 3 Budgets × 3 Abstimmungsbreiten), bei erster Verbesserung in fester Reihenfolge (F) in 2 von 18 und in zufälliger Reihenfolge (Z) in 9 von 18",
+            "40 Instanzen mit 30 und 20 mit 50 Städten, 8 Läufe je Aufbau; Budgets 5, 20 und 80 Durchgänge"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "6",
+      "frage": "Helfen Landschaftsmerkmale bei der Wahl?",
+      "antwort": "Nicht gesichert. Ihr Vorsprung vor drei einfachen Koordinatenmerkmalen hat ein 95-%-Intervall ganz über 0 in 0 von 18 Zellen bei Aufteilung nach Familie und in 0 von 18 nach Instanz. Die volle Messung kostet das 1,87-Fache des kleinen Budgets bei 30 Städten und das 2,05-Fache bei 50.",
+      "stufe": "nicht gesichert",
+      "voraussetzung": "Merkmale aus einer Zufallswanderung mit 1.000 Schritten und aus 20 Abstiegen, in dieser einen Auslegung; 30 und 50 Städte; dieselben zwei Verfahren wie in der Zeile zum Auswählen",
+      "zaehlweise": "voll",
+      "abstiegsregel": "wie in der Zeile zum Auswählen",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "auswahl-lohnt-demo",
+          "abschnitt": "„Kernfrage“, Kurzfassung der Messungen; „Messkosten und Wiederholbarkeit der Landschaftsmerkmale“; „Auswahl mit Merkmalen“",
+          "belege": [
+            "hat ein 95-%-Intervall ganz über 0 in 0 von 18 Zellen bei Aufteilung nach Familie und in 0 von 18 nach Instanz",
+            "Die volle Messung (1.000 Schritte, 20 Abstiege) kostet das 1,87 / 0,47 / 0,12-Fache des kleinen / mittleren / großen Budgets bei 30 Städten und das 2,05 / 0,51 / 0,13-Fache bei 50"
+          ]
+        },
+        {
+          "demo": "trichter-demo",
+          "abschnitt": "„Kernfrage“",
+          "belege": [
+            "Aussagen über den Nutzen dieser Merkmale für die Wahl eines Verfahrens sind nicht gesichert."
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "7",
+      "frage": "Lohnt Einstellen?",
+      "antwort": "Gegenüber einer geratenen Standardeinstellung ja: Gitter, Zufallssuche und Racing schlagen den Standard in 4 / 5 / 6 von 6 Bedingungen, der Standard sie in 0 / 0 / 0; die Reihenfolge der drei Zahlen ist nicht stabil, jede der drei Strategien schlägt den Standard in mindestens 4 von 6 Bedingungen.",
+      "stufe": "gemessen",
+      "voraussetzung": "Annealing mit zwei Parametern, Rundtouren mit 20 bis 40 Orten, 3 000 Auswertungen je Lauf, Budget 1 000 Läufe; die sechs Bedingungen: m = 5, 20, 50 Konfigurationsinstanzen, einheitlich oder gemischt",
+      "zaehlweise": "voll",
+      "abstiegsregel": "kein Abstieg: Simulated Annealing bewertet je Schritt einen zufällig gezogenen Zug",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "einstellen-lohnt-demo",
+          "abschnitt": "„Befunde (gemessen, keine Behauptungen)“, erste Zeile der Befundtabelle",
+          "belege": [
+            "Gitter / Zufallssuche / Racing schlagen den Standard in 4 / 5 / 6 von 6 Bedingungen, der Standard sie in 0 / 0 / 0.",
+            "Die Reihenfolge der drei Zahlen ist nicht stabil, jede der drei Strategien schlägt den Standard in mindestens 4 von 6 Bedingungen.",
+            "Annealing mit zwei Parametern, erfundene Rundtouren mit 20 bis 40 Orten, 3 000 Auswertungen je Lauf, Budget 1 000 Läufe, Zählweise voll",
+            "sind die sechs Kombinationen aus m = 5, 20, 50 und einheitlichen oder gemischten Konfigurationsinstanzen"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "8",
+      "frage": "Mit welcher Suchstrategie einstellen?",
+      "antwort": "Nicht gesichert. Racing schlägt die Zufallssuche in 1 von 6 Bedingungen; das liegt an der Nachweisgrenze, in zwei Wiederholungen der Messung mit neuen Zufalls-Seeds waren es 0 von 6. Ein grobes Gitter mit mehreren Läufen je Zelle schlägt die Zufallssuche bei m = 3 (−0,37 Punkte) und m = 6 (−0,23); bei m = 12 ist kein Unterschied festgestellt (−0,04 [−0,16; +0,07]), die Differenz liegt dort an der Regelgrenze (in zwei Wiederholungen −0,13 und −0,10). Ein fester guter Wert aus einem Vorversuch schlägt die drei Suchen in 15 von 18 Vergleichen; er stammt aus einem Versuch mit dem 1,8-fachen Budget.",
+      "stufe": "nicht gesichert",
+      "voraussetzung": "wie in der Zeile „Lohnt Einstellen?“; grobes Gitter gegen Zufallssuche bei gleichem Budget, 100 Wiederholungen; Racing in einer vereinfachten eigenen Fassung",
+      "zaehlweise": "voll",
+      "abstiegsregel": "kein Abstieg: Simulated Annealing bewertet je Schritt einen zufällig gezogenen Zug",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "einstellen-lohnt-demo",
+          "abschnitt": "„Kernfrage“, Kurzfassung der Messung; Befundtabelle",
+          "belege": [
+            "Racing schlägt die Zufallssuche in 1 von 6 Bedingungen",
+            "das liegt an der Nachweisgrenze, in zwei unabhängigen Wiederholungen der Messung mit neuen Zufalls-Seeds waren es 0 von 6",
+            "die Differenz liegt dort an der Regelgrenze (in den zwei Wiederholungen −0,13 und −0,10)",
+            "m = 3: −0,37 [−0,49; −0,25], besser in 72 von 100, Gitter schlägt Zufall; m = 6: −0,23 [−0,34; −0,13], besser in 68 von 100, Gitter schlägt Zufall; m = 12: −0,04 [−0,16; +0,07], besser in 53 von 100, kein Unterschied festgestellt.",
+            "schlägt die drei Suchen in 15 von 18 Vergleichen",
+            "dem 1,8-fachen Budget",
+            "(gleiches Budget, Test-M, 100 Wiederholungen)",
+            "welche Strategie man wählen soll, ist damit nicht gesichert"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "9",
+      "frage": "Ist die Rangfolge meines Vergleichs belastbar?",
+      "antwort": "Die Ordnung HC < SA < GA hält mit der Standardeinstellung von Simulated Annealing in allen 12 Zellen und kippt trotzdem: Gruppen zu 5 Läufen ordnen 29,5 / 40,8 / 51,6 % der Gruppenpaare verschieden, der Wechsel vom Mittel zum besten Lauf ändert die Rangfolge auf 46,0 / 81,0 / 93,7 % der Instanzen (die 93,7 % entstehen großenteils durch Gleichstand beim Maß „Bestes“), eine abgestimmte Einstellung von Simulated Annealing auf 3,2 / 27,0 / 55,6 % (dann gilt die Ordnung nur noch in 11 von 12 Zellen). Wer 30 Instanzen einzeln testet, findet zwischen einem Verfahren und sich selbst mit 73,5 % mindestens einen „signifikanten“ Unterschied.",
+      "stufe": "gemessen",
+      "voraussetzung": "Hill Climbing (HC), Simulated Annealing (SA) und ein genetischer Algorithmus ohne Lokalsuche (GA); 63 Instanzen mit 20 bis 40 Orten, 60 Läufe je Zelle; die drei Prozentzahlen gehören zu den Budgets 1.000, 3.000, 10.000 Auswertungen; Mehrfachtest: 10 gegen 10 Läufe, Niveau 0,05, ohne Gleichstände",
+      "zaehlweise": "voll",
+      "abstiegsregel": "erste Verbesserung, Zufallsreihenfolge der Züge",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "vergleich-kippt-demo",
+          "abschnitt": "„Kernfrage“, Kurzfassung der Messungen; Experimente 1 bis 4",
+          "belege": [
+            "ist die Ordnung der mittleren Lücke HC < SA < GA in allen 12 Zellen aus drei Budgets (1.000, 3.000, 10.000 Auswertungen) und drei Familien samt Gesamtmittel",
+            "HC liegt auf 63 von 63 Instanzen allein vorn (20 bis 40 Orte, 60 Läufe je Zelle)",
+            "in Gruppen zu 5, ordnen 29,5 / 40,8 / 51,6 % der Gruppenpaare je Instanz das Trio verschieden",
+            "auf 46,0 / 81,0 / 93,7 % der Instanzen verschieden",
+            "Die 93,7 % bei 10.000 Auswertungen entstehen großenteils durch Gleichstand beim Maß „Bestes“",
+            "auf 3,2 / 27,0 / 55,6 % der Instanzen eine andere",
+            "(11 von 12 Zellen)",
+            "Wer 30 Instanzen einzeln testet (10 gegen 10 Läufe, Mann-Whitney als Normalnäherung, Niveau 0,05), findet ohne Gleichstände mit 73,5 % mindestens einen „signifikanten“ Unterschied",
+            "Zählweise voll, erste Verbesserung, Zufallsreihenfolge der Züge"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "10",
+      "frage": "Double-Bridge oder Abschnittstausch als Störung?",
+      "antwort": "Die Wahl der Störung verschiebt Befunde. Mit dem Abschnittstausch (drei neue Kanten), den Teile der Vormessung „Double-Bridge“ nannten, endet die lokale Fassung in dem 1,65- bis 2,63-Fachen der verschiedenen Touren der globalen; mit der echten Double-Bridge (vier neue Kanten) und Abschnitten höchstens 5 ist es das 1,00- bis 1,15-Fache. Beim Auswahlspielraum lautet die Zählung 0 / 3 / 11 / 4 mit der Double-Bridge und 1 / 2 / 11 / 4 mit dem Abschnittstausch.",
+      "stufe": "gemessen",
+      "voraussetzung": "kurze Iterated Local Search mit 2-opt (2·n Störungen, 60 Läufe), n = 30 und 40, 80 Instanzen; die Zählung des Auswahlspielraums wie in der Zeile zum Auswählen",
+      "zaehlweise": "voll",
+      "abstiegsregel": "steilster Abstieg; beim Auswahlspielraum drei Regeln nebeneinander",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "trichter-demo",
+          "abschnitt": "„Kernfrage“, Befund mit seinen Voraussetzungen, Punkte 3 und 5",
+          "belege": [
+            "Mit diesem Zug ist der Faktor lokal gegen global hier 1,65 bis 2,63 je Zelle (mehr in 77 von 80 Instanzen)",
+            "Mit Abschnitten höchstens 5 ist es das 1,00- bis 1,15-Fache",
+            "(2·n Störungen, 60 Läufe)",
+            "Die Vormessung nannte einen Abschnittstausch (drei neue Kanten) Double-Bridge.",
+            "mit n = 30 und 40, je 20 Instanzen je Zelle"
+          ]
+        },
+        {
+          "demo": "auswahl-lohnt-demo",
+          "abschnitt": "„Kernfrage“, Kurzfassung der Messungen",
+          "belege": [
+            "0 / 3 / 11 / 4",
+            "1 / 2 / 11 / 4"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "11",
+      "frage": "Was sagen Maße der Landschaft über eine Instanz?",
+      "antwort": "Die exakte Autokorrelation der 2-opt-Wanderung ist für n = 5 bis 9 in jeder von 300 aufgezählten Instanzen je n derselbe Wert: Sie misst n, nicht die Instanz. Der Erfolg eines steilsten Abstiegs reicht bei 9 Städten trotzdem von 0,352 bis 1,000 (240 Instanzen). Die Fitness-Distanz-Korrelation ist in 80 von 80 Instanzen positiv; die Zahl der Gruppen lokaler Optima hängt an der Schwelle (ab 7 Kanten hat jede der 80 Instanzen genau eine). Im NK-Modell mit 16 zyklisch benachbarten Genen hat K = 4 im Mittel 171,7 bis 183,1 Einzugsgebiete.",
+      "stufe": "gemessen",
+      "voraussetzung": "Rundtour mit 2-opt; alle Touren aufgezählt bis 9 Städte, darüber 200 Abstiege von Zufallstouren je Instanz (n = 30 und 40); NK-Modell der gemeinsamen Instanzbasis; ob solche Maße bei der Wahl eines Verfahrens helfen, steht in der Zeile zu den Landschaftsmerkmalen",
+      "zaehlweise": "voll",
+      "abstiegsregel": "steilster Abstieg; Gleichstand: der erste Zug in fester Reihenfolge",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "landschaft-messen-demo",
+          "abschnitt": "„Kernfrage“, Antwort in einem Absatz",
+          "belege": [
+            "für n = 5 bis 9 in jeder von 300 aufgezählten Instanzen je n derselbe Wert",
+            "Sie misst n, nicht die Instanz."
+          ]
+        },
+        {
+          "demo": "einzugsgebiete-demo",
+          "abschnitt": "„Kernfrage“, Antwort in einem Absatz",
+          "belege": [
+            "reicht bei 9 Städten doch von 0,352 bis 1,000 (240 Instanzen)",
+            "Beim NK-Modell mit 16 Genen hat K = 4 im Mittel 171,7 bis 183,1 Einzugsgebiete"
+          ]
+        },
+        {
+          "demo": "trichter-demo",
+          "abschnitt": "„Kernfrage“, Befund mit seinen Voraussetzungen, Punkte 1 und 2",
+          "belege": [
+            "Die FDC ist in 80 von 80 Instanzen positiv",
+            "ab 7 Kanten hat jede der 80 Instanzen genau eine",
+            "mit n = 30 und 40, je 20 Instanzen je Zelle, 200 Abstiege von Zufallstouren je Instanz"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "12",
+      "frage": "Reicht mein Budget für einen ersten Abstieg?",
+      "antwort": "Mit 1.000 Auswertungen je Stadt endet der erste Abstieg mit 2-opt in jedem Start bei 20 / 30 / 40 Städten und in keinem Start bei 60 / 100 / 200 Städten; mit 2-opt + Or-opt in keinem Start bei 30 / 40 / 50 / 60 / 100 / 200 Städten. Der erste Abstieg mit 2-opt kostet im Median 10.531 Auswertungen bei 30 Städten, 55.226 bei 50, 509.251 bei 100 und 4.383.251 bei 200. Wo kein Abstieg endet, vergleicht man abgebrochene Abstiege und keine Verfahren. Mit erster Verbesserung in Zufallsreihenfolge kostet der erste Abstieg im Median 28 · n (20 Orte) bis 183 · n (80 Orte) Auswertungen.",
+      "stufe": "gemessen",
+      "voraussetzung": "Zufallsstarts auf Instanzen der vier Familien: 120 Starts je Stadtzahl bis 60 Städte, 40 bei 100, 12 bei 200; Hauptsatz und Gegenprobe; die Zahl zur ersten Verbesserung stammt aus der Demo zum ehrlichen Vergleich",
+      "zaehlweise": "voll",
+      "abstiegsregel": "steilster Abstieg; Gleichstand: der erste Zug der Zugtabelle (letzter Satz: erste Verbesserung, Zufallsreihenfolge der Züge)",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "suche-verfahrenswahl-demo",
+          "abschnitt": "„Kernfrage“, Kurzfassung der Messungen; Tabelle „Kosten des ersten Abstiegs“",
+          "belege": [
+            "Mit 1.000 Auswertungen je Stadt endet der erste Abstieg mit 2-opt in jedem Start bei 20 / 30 / 40 Städten und in keinem Start bei 60 / 100 / 200 Städten",
+            "mit 2-opt + Or-opt in keinem Start bei 30 / 40 / 50 / 60 / 100 / 200 Städten",
+            "Der erste Abstieg mit 2-opt kostet im Median 10.531 Auswertungen bei 30 Städten, 55.226 bei 50, 509.251 bei 100 und 4.383.251 bei 200",
+            "(120 Starts je Stadtzahl bis 60 Städte, 40 bei 100, 12 bei 200)"
+          ]
+        },
+        {
+          "demo": "auswahl-lohnt-demo",
+          "abschnitt": "Tabelle „Kosten eines Abstiegs“ (dieselben Mediane 10.531 und 55.226 für 2-opt mit steilstem Abstieg)",
+          "belege": [
+            "| 30 | ILS mit 2-opt | S | 10.531 |",
+            "| 50 | ILS mit 2-opt | S | 55.226 |"
+          ]
+        },
+        {
+          "demo": "vergleich-kippt-demo",
+          "abschnitt": "„Befunde und Korrekturen gegenüber Plan und Vormessung“; Tabelle der Kosten des ersten Abstiegs",
+          "belege": [
+            "Der erste Abstieg kostet im Median 28 · n (20 Orte) bis 183 · n (80 Orte) Auswertungen"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "13",
+      "frage": "Wie stark hängt die Iterated Local Search an ihrer Störbreite?",
+      "antwort": "Die beste Störbreite des groben Rasters liegt in 9 von 12 Zellen am oberen Rand; die Nachschärfung ändert die Wahl in 10 Zellen. Ihr Gewinn ist nicht gesichert: Sie ist besser in 1 Zelle auf den frischen Instanzen und in 0 in der Gegenprobe. Gegen die Störbreite 5 hat die auf allen Familien abgestimmte Störbreite das kleinere Regret in 2 von 6 Zellen (frisch) und 2 (Gegenprobe), in beiden Sätzen in 2. Auf einem neuen Instanzsatz anstelle des frischen waren es 1 von 6 Zellen; die Richtung wiederholt sich bei 50 Städten (−0,24 bei 3, −0,30 bei 15 Abstiegskosten).",
+      "stufe": "gemessen",
+      "voraussetzung": "Iterated Local Search mit 2-opt + Or-opt und lokaler Double-Bridge; 50 Städte, grobes Raster 2 / 3 / 5 / 9, Nachschärfung 12 / 16, Budgets 1, 3 und 15 Abstiegskosten; je Familie 10 feste, 10 frische Instanzen und 10 der Gegenprobe, 4 Läufe je Aufbau; Urteile aus Differenz ± zwei Standardfehler; Regret (ex-post-Mehrkosten gegen das beste Verfahren) über 30 und 50 Städte",
+      "zaehlweise": "voll",
+      "abstiegsregel": "steilster Abstieg; Gleichstand: der erste Zug der Zugtabelle",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "suche-verfahrenswahl-demo",
+          "abschnitt": "„Kernfrage“, Kurzfassung der Messungen; Tabellen „Störbreite“ und „Favoriten und Einstellung“",
+          "belege": [
+            "Störbreite der ILS (50 Städte, grobes Raster 2 / 3 / 5 / 9, Nachschärfung 12 / 16, Budgets 1, 3 und 15 Abstiegskosten):",
+            "Die beste Störbreite des groben Rasters liegt in 9 von 12 Zellen (4 Familien × 3 Budgets) am oberen Rand; die Nachschärfung ändert die Wahl in 10 Zellen.",
+            "Sie ist besser in 1 Zelle auf den frischen Instanzen und in 0 in der Gegenprobe",
+            "Gegen die Störbreite 5 hat die auf allen Familien abgestimmte Störbreite das kleinere Regret in 2 von 6 Zellen (frisch) und 2 (Gegenprobe), in beiden Sätzen in 2",
+            "Auf einem neuen Instanzsatz anstelle des frischen (Aussagenprüfung, Instanznummern 3000 bis 3009 je Familie, nicht Teil der Daten) war es 1 von 6 Zellen; die Richtung wiederholt sich bei 50 Städten (−0,24 bei 3, −0,30 bei 15 Abstiegskosten).",
+            "je Familie 10 feste, 10 frische Instanzen und 10 der Gegenprobe, 4 Läufe je Aufbau",
+            "Beste feste Regel (30 und 50 Städte, Budgets 1, 3 und 15 Abstiegskosten, 6 Zellen"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "14",
+      "frage": "Hilft beim Auswählen eine Regel, die vorher feststeht (nach Budget oder Familie)?",
+      "antwort": "Nicht gesichert. „Favorit je Familie“ ist besser als die beste feste Regel in 2 von 6 Zellen auf den frischen Instanzen und in 1 in der Gegenprobe, in beiden Sätzen in 0. Die Schwellenregel (Hill Climbing mit 2-opt unter 3 Abstiegskosten, sonst ILS mit Störbreite 5) ist in 2 Zellen in beiden Sätzen schlechter. Die beste feste Regel ist „immer HC mit 2-opt“ in 4 Zellen und „immer ILS mit abgestimmter Störbreite“ in 2.",
+      "stufe": "nicht gesichert",
+      "voraussetzung": "vier Verfahren (zwei Hill Climbing mit Neustarts, ILS mit Störbreite 5 und mit abgestimmter Störbreite); 30 und 50 Städte, Budgets 1, 3 und 15 Abstiegskosten, 6 Zellen; je 40 feste und 40 frische Instanzen und 40 der Gegenprobe; Regret als rohes Maß; einzelne Vergleiche mit zwei Standardfehlern, ohne Korrektur für viele Vergleiche",
+      "zaehlweise": "voll",
+      "abstiegsregel": "steilster Abstieg; Gleichstand: der erste Zug der Zugtabelle",
+      "unter_voll": "gemessen",
+      "quellen": [
+        {
+          "demo": "suche-verfahrenswahl-demo",
+          "abschnitt": "„Kernfrage“, Kurzfassung der Messungen; Tabelle „Regeln“",
+          "belege": [
+            "„Favorit je Familie“ ist besser als die beste feste Regel in 2 von 6 Zellen auf den frischen Instanzen und in 1 in der Gegenprobe, in beiden Sätzen in 0",
+            "Die Schwellenregel (Hill Climbing mit 2-opt unter 3 Abstiegskosten, sonst ILS mit Störbreite 5) ist in 2 Zellen in beiden Sätzen schlechter",
+            "Auf den festen Instanzen ist es „immer HC mit 2-opt“ in 4 Zellen und „immer ILS mit abgestimmter Störbreite“ in 2",
+            "Beste feste Regel (30 und 50 Städte, Budgets 1, 3 und 15 Abstiegskosten, 6 Zellen; je 40 feste und 40 frische Instanzen und 40 der Gegenprobe; vier Verfahren)"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "15",
+      "frage": "Wie lang sollen Nachbarlisten sein?",
+      "antwort": "Vormessung, in keiner Demo neu gemessen: Auf dem Straßennetz hatte die Iterated Local Search bei Listenlänge k = 5 / 10 / 20 / 40 die Lücke 6,803 / 2,213 / 0,864 / 0,748 %.",
+      "stufe": "Vormessung",
+      "voraussetzung": "andere Umsetzung und andere Instanzen als die Demos; Budget 20 000 Auswertungen, 25 Instanzen, 10 Läufe; im Bericht als nicht vorab festgelegte Zusatzmessung geführt",
+      "zaehlweise": "Bündel aus Nachbarlisten, Warteschlange und Gewinnkriterium: keine der drei Zählweisen der Reihe",
+      "abstiegsregel": "erste Verbesserung",
+      "unter_voll": "gegenstandslos",
+      "quellen": [
+        {
+          "vormessung": "VORMESSUNG_V9b.md",
+          "abschnitt": "Ursachenprüfung zum Straßennetz (Zusatz, nicht vorab)",
+          "belege": [
+            "Länge der Nachbarliste (ILS / LK-ILS, Budget 20 000, 25 Instanzen, 10 Läufe): `str` k = 5: 6,803 / 11,746 %; k = 10: 2,213 / 5,205 %; k = 20: 0,864 / 2,376 %; k = 40: 0,748 / 1,517 %"
+          ]
+        }
+      ]
+    },
+    {
+      "nr": "16",
+      "frage": "Exakte Verfahren, Baumsuche, Lin-Kernighan-Löser, Zeit statt Auswertungen, Nebenbedingungen?",
+      "antwort": "Keine Aussage: in keiner Demo der Reihe gemessen.",
+      "stufe": "nicht gemessen",
+      "voraussetzung": "entfällt",
+      "zaehlweise": "entfällt",
+      "abstiegsregel": "entfällt",
+      "unter_voll": "nicht gemessen",
+      "quellen": [
+        {
+          "demo": "suche-verfahrenswahl-demo",
+          "abschnitt": "„Bewusst nicht enthalten und nicht gemessen“",
+          "belege": []
+        }
+      ]
+    }
+  ],
+  "fusszeile": "Lesehilfe aus der Demo „Plateaus: wenn gleich gut nicht fertig heißt“: Wo eine Zeile lokale Optima zählt, gehört zur Aussage, was als Optimum gilt (einzelne Zustände oder ganze Plateaus); auf dem Gitter mit Manhattan-Abständen sind 98,6 bis 99,9 % der schwachen Optima nicht streng (n = 8 bis 10). Stufen: ✅ gemessen in einer Demo der Reihe, ⚠️ nicht gesichert, 🕰️ nur Vormessung, 🚧 nicht gemessen.",
+  "fuss": {
+    "nr": "Fußzeile",
+    "quellen": [
+      {
+        "demo": "plateaus-landschaft-demo",
+        "abschnitt": "„Wie viel Neutralität“",
+        "belege": [
+          "98,6 bis 99,9 % der schwachen Optima sind nicht streng (n = 8 bis 10"
+        ]
+      }
+    ]
+  }
+}

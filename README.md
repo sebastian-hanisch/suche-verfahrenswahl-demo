@@ -1,5 +1,7 @@
 # Verfahrenswahl: Zählweise und Einstellung entscheiden – Streamlit-Demo
 
+**[→ Demo live ausprobieren](https://sebastianhanisch-suche-verfahrenswahl-demo.streamlit.app/)**
+
 Schlussstück der Reihe „Landschaften, Einstellung und Vergleich“ (Bereich Optimierung, Feld „Metaheuristiken und Suche“). Die acht Demos davor messen, wie die Landschaft einer Lieferroute (Rundtour, euklidisch) aussieht, was eine Nachbarschaft und eine Zählweise daran ändern, ob Auswählen und Einstellen lohnen und wann ein Vergleich kippt. Diese Demo stellt ihre Antworten auf eine **Entscheidungskarte**: jede Zeile mit Zählweise, Abstiegsregel, Voraussetzung und Fundstelle. Dazu kommen drei eigene Experimente unter der Zählweise voll: ob ein Budget überhaupt für einen Abstieg reicht, wie stark ein Verfahren an seiner Einstellung hängt, und ob eine Regel, die vorher feststeht, auf frischen Instanzen hilft.
 
 Zur Vorgängerin „Einstellen lohnt“ ist die Demo eine Korrektur: Dort gilt die Antwort stillschweigend für eine Zählweise und ein einzelnes Verfahren; hier steht die Bedingung an jeder Zeile. Zu den Demos „Die Nachbarschaft ändert die Landschaft“, „Wann lohnt Auswählen?“ und „Ehrlicher Vergleich“ ist sie ein Kontrast ohne behobene Schwäche: Diese drei nennen ihre Bedingungen schon selbst, die Karte stellt sie nebeneinander.
@@ -382,4 +384,4 @@ Tests: `pip install -r requirements-dev.txt`, dann `python -m pytest tests -q`. 
 
 Gebaut mit Streamlit, Plotly und NumPy.
 
-Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Landschaften: Rauigkeit bis Verfahrenswahl](https://sebastianhanisch.net/konzepte-landschaften-einstellung-vergleich.html).

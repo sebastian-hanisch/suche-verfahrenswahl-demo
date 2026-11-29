@@ -10,6 +10,11 @@ Lauffähig mit: streamlit run app.py
 
 import streamlit as st
 
+# ruff: noqa: E402  (die Hilfsimporte stehen absichtlich hinter dem ersten Aufruf von modul_frisch)
+import modul_frisch
+
+modul_frisch.aktualisieren(__file__)      # vor den Hilfsimporten: nach einem Update neu laden, bevor einzelne Namen importiert werden
+
 import lvw_constants as C
 import lvw_evaluation as E
 import lvw_karte as K
@@ -28,9 +33,7 @@ from lvw_presets import (
     sync_query_params,
 )
 
-import modul_frisch
-
-modul_frisch.aktualisieren(__file__)
+modul_frisch.aktualisieren(__file__)      # zweiter Aufruf: Stand der eben erst geladenen Hilfsmodule merken
 
 st.set_page_config(page_title="Verfahrenswahl: Zählweise und Einstellung – Sebastian Hanisch", layout="wide")
 

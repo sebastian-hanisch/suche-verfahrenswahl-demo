@@ -316,7 +316,7 @@ Weitere Grenzen: Das Regret ist ein rohes Maß (das beste Verfahren je Instanz w
 
 ## Tests
 
-**228 Tests** in 18 Dateien, Laufzeit der Suite 123 s mit `-n 4` auf einem mitbenutzten Rechner (davon der größte Teil der Smoke-Test der App; ohne ihn 25 s).
+**233 Tests** in 18 Dateien, Laufzeit der Suite 123 s mit `-n 4` auf einem mitbenutzten Rechner (davon der größte Teil der Smoke-Test der App; ohne ihn 25 s).
 
 | Art | Datei | Zahl |
 |---|---|---|
@@ -331,7 +331,7 @@ Weitere Grenzen: Das Regret ist ein rohes Maß (das beste Verfahren je Instanz w
 | Verdikte | `test_verdicts.py` | 10 |
 | Texte (App und README wortgleich, Begriffe) | `test_texts.py` | 7 |
 | App (Smoke, Szenarien), Layout, Presets | `test_app.py`, `test_app_szenarien.py`, `test_layout.py`, `test_presets.py` | 3 + 14 + 14 + 7 |
-| Footer, Laufzeit-Importe, Neuladen der Hilfsmodule | `test_footer.py`, `test_runtime_imports.py`, `test_modul_frisch.py` | 2 + 1 + 7 |
+| Footer, Laufzeit-Importe, Neuladen der Hilfsmodule | `test_footer.py`, `test_runtime_imports.py`, `test_modul_frisch.py` | 2 + 1 + 12 |
 
 Keine Mutationstests. Kein Orakel gibt es für die Urteile der Experimente 2 und 3 (sie sind Messungen; geprüft sind die Rechenschritte, die Schwellen an handgesetzten Zeilen und Eigenschaften wie „das Regret ist nie negativ“) und für die Güte bei 30 und mehr Städten (Held-Karp reicht hier bis 10 Städte).
 
